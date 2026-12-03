@@ -13,6 +13,88 @@
 <link rel="stylesheet" href="assets/contributor-apply.css">
 <script src="https://sdk.minepi.com/pi-sdk.js" defer></script>
 <script src="assets/contributor-apply.js" defer></script>
+<style>
+/* Collapsible Contribution Areas — mobile-first and keyboard accessible. */
+.areas-field {
+  display: block;
+  min-width: 0;
+  margin-inline: 0;
+  padding: 0;
+  border: 1px solid #d7dcda;
+  background: #fff;
+}
+.areas-field > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 62px;
+  padding: 13px 14px;
+  color: #064e2b;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.areas-field > summary::-webkit-details-marker { display: none; }
+.areas-toggle-copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.areas-toggle-copy strong {
+  color: #064e2b;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.areas-toggle-copy small {
+  color: #617168;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.areas-field > summary::after {
+  display: grid;
+  flex: 0 0 30px;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #b7dfc8;
+  border-radius: 50%;
+  color: #0f7a3d;
+  content: "+";
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1;
+}
+.areas-field[open] > summary::after { content: "−"; }
+.areas-field > summary:focus-visible {
+  outline: 3px solid #0f7a3d;
+  outline-offset: -3px;
+}
+.areas-field[open] > summary { border-bottom: 1px solid #e1ebe4; }
+.areas-description {
+  margin: 0;
+  padding: 12px 14px 8px;
+  color: #617168;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+.areas-field .area-options {
+  min-width: 0;
+  padding: 5px 14px 14px;
+}
+@media (max-width: 520px) {
+  .areas-field > summary { min-height: 60px; padding: 12px; }
+  .areas-toggle-copy strong { font-size: 13px; }
+  .areas-toggle-copy small { font-size: 12px; }
+  .areas-description { padding-inline: 12px; font-size: 12px; }
+  .areas-field .area-options { padding-inline: 12px; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -31,7 +113,10 @@
 <label class="field">Country<input id="country" name="country" type="text" maxlength="100" autocomplete="country-name" required placeholder="Country of residence"></label>
 <label class="field">Occupation / current role<input id="occupation" name="occupation" type="text" maxlength="120" required placeholder="e.g. Software developer"></label>
 <label class="field">Primary expertise<input id="primaryExpertise" name="primary_expertise" type="text" maxlength="120" required placeholder="e.g. Cybersecurity"></label>
-<fieldset class="field field-wide areas-field"><legend>Contribution areas <span>(choose 1–5)</span></legend><div class="area-options">
+<details id="contributionAreas" class="field field-wide areas-field">
+<summary class="areas-toggle"><span class="areas-toggle-copy"><strong>Contribution areas</strong><small>Tap to open and choose 1–5 skills</small></span></summary>
+<p class="areas-description">Select the areas that best match your skills and experience. You can choose a maximum of five.</p>
+<div class="area-options" aria-label="Available contribution areas">
 <label><input type="checkbox" name="areas" value="technology"> Technology &amp; software</label>
 <label><input type="checkbox" name="areas" value="security"> Security &amp; risk</label>
 <label><input type="checkbox" name="areas" value="business"> Business &amp; strategy</label>
@@ -42,7 +127,8 @@
 <label><input type="checkbox" name="areas" value="community"> Community &amp; communications</label>
 <label><input type="checkbox" name="areas" value="agriculture"> Agriculture &amp; industry</label>
 <label><input type="checkbox" name="areas" value="legal"> Legal &amp; compliance</label>
-</div></fieldset>
+</div>
+</details>
 <label class="field field-wide">Relevant experience <textarea id="experienceSummary" name="experience_summary" maxlength="2000" rows="4" required placeholder="Summarise relevant experience, projects or skills (50–2,000 characters)."></textarea></label>
 <label class="field field-wide">How would you contribute to ALBUKHR? <textarea id="contributionStatement" name="contribution_statement" maxlength="2000" rows="4" required placeholder="Describe what you can contribute and why it is relevant (50–2,000 characters)."></textarea></label>
 </div>
