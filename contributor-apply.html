@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="assets/brand-overrides.css">
 <link rel="stylesheet" href="assets/contributor-apply.css">
 <script src="https://sdk.minepi.com/pi-sdk.js" defer></script>
-<script src="assets/contributor-apply.js" defer></script>
+<script src="assets/contributor-apply.js?v=20261203-pi-auth-init" defer></script>
 <style>
 /* Collapsible Contribution Areas — mobile-first and keyboard accessible. */
 .areas-field {
@@ -106,7 +106,7 @@
 <section class="apply-hero"><div class="container apply-hero-grid"><div><p class="eyebrow"><span class="eyebrow-line"></span> ALBUKHR Contributor Program</p><h1>Apply to contribute.<br><span>Start with purpose.</span></h1><p class="hero-lead">Share your experience, skills and the areas where you can help ALBUKHR build productive, responsible initiatives. Submitting an application does not guarantee acceptance, employment, funding, project approval or any financial return.</p><div class="apply-security"><span>MAINNET ONLY</span><span>Pi identity checked by ALBUKHR API</span><span>No password or wallet secret requested</span></div></div><aside class="apply-side"><span class="apply-monogram">A</span><p class="eyebrow eyebrow-dark">Application process</p><h2>Submit → Review → Decision → Invitation</h2><p>Applications are reviewed by authorised ALBUKHR administrators. Contributor access is activated separately through a secure, one-time invitation.</p></aside></div></section>
 <section class="apply-section"><div class="container apply-layout"><div class="apply-intro"><p class="eyebrow eyebrow-dark">Contributor Form One</p><h2>Tell us about<br>your contribution.</h2><p>Use accurate information. Your Pi identity is verified by the trusted ALBUKHR API; the username displayed by the browser is informational only.</p><div class="process-note"><strong>Privacy and security</strong><p>Do not submit passwords, OTPs, private keys, seed phrases, government identity documents or payment information. Contact email is not automatically verified by Pi sign-in.</p></div></div>
 <form id="applicationForm" class="apply-form" novalidate>
-<div class="auth-banner"><div><span id="identityState" class="identity-state">Pi identity not connected</span><p id="identityHelp">Open this page inside Pi Browser, then connect your Mainnet Pi account before submitting.</p></div><button id="connectPiButton" class="button button-quiet" type="button">Connect Pi</button></div>
+<div class="auth-banner"><div><span id="identityState" class="identity-state">Pi identity not connected</span><p id="identityHelp">Open this page inside Pi Browser, then connect your Mainnet Pi account before submitting.</p></div><button id="connectPiButton" class="button button-quiet" type="button" disabled>Preparing Pi…</button></div>
 <div class="form-grid">
 <label class="field field-wide">Full name<input id="fullName" name="full_name" type="text" maxlength="120" autocomplete="name" required placeholder="Your full name"></label>
 <label class="field">Contact email<input id="contactEmail" name="contact_email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com"><small>Used for follow-up; email ownership is not yet verified.</small></label>
