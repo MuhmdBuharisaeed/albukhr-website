@@ -1,14 +1,13 @@
 /* ALBUKHR Contributor Form One — pre-invitation application. Mainnet only.
  * Pi authentication is deliberately NOT requested on this page.
- * The applicant supplies a public Pi Mainnet wallet address for Admin migration
- * review. The same wallet is verified from Pi /v2/me only when a one-time
- * invitation is later opened inside Pi Browser.
+ * New submissions include an E.164 contact phone number and a full residential
+ * locality profile. Legacy records remain readable without fabricated values.
  */
 (function (window, document) {
   "use strict";
 
   const API_BASE = "https://albukhr-api.onrender.com";
-  const PRIVACY_VERSION = "contributor_application_privacy_v1";
+  const PRIVACY_VERSION = "contributor_application_privacy_v2";
   const MIN_TEXT = 50;
   const $ = (id) => document.getElementById(id);
   let submitInFlight = false;
@@ -29,11 +28,20 @@
     return String(value || "").trim().toUpperCase();
   }
 
+  function normalizePhoneNumber(value) {
+    return String(value || "").trim().replace(/[\s().-]/g, "");
+  }
+
   function validateForm() {
     const fullName = $("fullName").value.trim();
     const email = $("contactEmail").value.trim().toLowerCase();
+    const phoneNumber = normalizePhoneNumber($("phoneNumber").value);
     const walletAddress = normalizeWalletAddress($("piWalletAddress").value);
     const country = $("country").value.trim();
+    const stateRegion = $("stateRegion").value.trim();
+    const localGovernmentDistrict = $("localGovernmentDistrict").value.trim();
+    const cityTown = $("cityTown").value.trim();
+    const areaNeighborhood = $("areaNeighborhood").value.trim();
     const occupation = $("occupation").value.trim();
     const primaryExpertise = $("primaryExpertise").value.trim();
     const experience = $("experienceSummary").value.trim();
@@ -46,11 +54,19 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
       throw new Error("Enter a valid contact email address.");
     }
+    // E.164: leading +, country calling code, and 8–15 digits overall.
+    if (!/^\+[1-9]\d{7,14}$/.test(phoneNumber)) {
+      throw new Error("Enter your phone number with country code in international format, e.g. +2348012345678.");
+    }
     // Pi Mainnet public account addresses are Stellar-style G... base32 keys.
     if (!/^G[A-Z2-7]{55}$/.test(walletAddress)) {
       throw new Error("Enter a valid 56-character Pi Mainnet public wallet address beginning with G.");
     }
-    if (country.length < 2 || country.length > 100) throw new Error("Enter your country.");
+    if (country.length < 2 || country.length > 100) throw new Error("Enter your country of residence.");
+    if (stateRegion.length < 2 || stateRegion.length > 120) throw new Error("Enter your State, Province or Region.");
+    if (localGovernmentDistrict.length < 2 || localGovernmentDistrict.length > 120) throw new Error("Enter your Local Government Area, District or equivalent.");
+    if (cityTown.length < 2 || cityTown.length > 120) throw new Error("Enter your City or Town.");
+    if (areaNeighborhood.length < 2 || areaNeighborhood.length > 160) throw new Error("Enter your Area or Neighborhood.");
     if (occupation.length < 2 || occupation.length > 120) throw new Error("Enter your current occupation or role.");
     if (primaryExpertise.length < 2 || primaryExpertise.length > 120) throw new Error("Enter your primary expertise.");
     if (areas.length < 1 || areas.length > 5) throw new Error("Choose between 1 and 5 contribution areas.");
@@ -67,8 +83,13 @@
     return {
       full_name: fullName,
       contact_email: email,
+      phone_number: phoneNumber,
       pi_wallet_address: walletAddress,
       country,
+      state_region: stateRegion,
+      local_government_district: localGovernmentDistrict,
+      city_town: cityTown,
+      area_neighborhood: areaNeighborhood,
       occupation,
       primary_expertise: primaryExpertise,
       contribution_areas: areas,
@@ -127,7 +148,7 @@
       renderApplication(app);
       status("Application submitted successfully. Await Admin review.");
       button.textContent = "Application Submitted";
-      $("applicationForm").querySelectorAll("input, textarea, button").forEach((field) => {
+      $("applicationForm").querySelectorAll("input, textarea, button, select").forEach((field) => {
         field.disabled = true;
       });
     } catch (error) {
@@ -151,5 +172,9 @@
     });
   });
 
+  const phoneInput = $("phoneNumber");
+  phoneInput?.addEventListener("blur", () => {
+    phoneInput.value = normalizePhoneNumber(phoneInput.value);
+  });
   $("applicationForm")?.addEventListener("submit", handleSubmit);
 })(window, document);
