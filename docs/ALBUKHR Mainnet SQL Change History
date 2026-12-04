@@ -1,0 +1,47 @@
+ALBUKHR Mainnet SQL Change History
+Change record
+Item
+Value
+Migration name
+mainnet_contributor_applicant_contact_location_profile_v1
+Supabase migration version
+20261204065546
+Project
+ribpntyqdleytsyktdfb — App Albukhr project
+Environment
+Mainnet only
+Execution result
+Applied successfully (success: true)
+Date
+4 December 2026 (migration version timestamp is UTC)
+Change type
+Additive schema/RPC change; no destructive operation
+Before-change inspection
+The live albukhr_security.contributor_applications table contained country and the existing application/profile/review fields, but did not contain phone_number, state_region, local_government_district, city_town, or area_neighborhood.
+The installed submission RPC had the previous 11-argument signature. The AAL2 Super Admin queue RPC did not include the new applicant contact or locality fields.
+SQL operations applied
+Added five nullable text columns: phone_number, state_region, local_government_district, city_town, and area_neighborhood.
+Added explanatory column comments.
+Added a NOT VALID check constraint for E.164 phone values. PostgreSQL checks new or changed rows while not rejecting older rows that lack the new data.
+Added a new 16-argument gateway_submit_contributor_preapplication overload. It validates the international telephone number, all location components, existing applicant fields, wallet address, contribution areas, and privacy consent.
+Preserved the previous 11-argument submission RPC for forward compatibility while the API rollout is completed. The updated gateway calls only the new 16-argument signature.
+Restricted the new submission RPC to service_role; PUBLIC, anon, and authenticated do not receive execute permission.
+Updated list_contributor_applications() so the AAL2 Super Admin queue returns the five new fields, while retaining its existing Mainnet and Super Admin checks.
+Added transaction-level verification checks. The migration committed successfully.
+Post-change verification
+The post-migration read-only verification returned:
+All five new columns present as nullable text fields.
+New 16-argument submission RPC installed with the expected argument order.
+Legacy 11-argument RPC still present.
+service_role can execute the new submission RPC.
+anon cannot execute the new submission RPC.
+One Mainnet application record existed at verification time; its new phone field was NULL. That record was not backfilled or altered.
+The new columns intentionally remain nullable at table level so existing applications are preserved. The new API and form enforce the fields for new-version submissions.
+Rollout boundary
+The SQL migration is applied to Mainnet. GitHub repositories were not committed or pushed, and Render was not deployed. The ZIP contains complete replacement files for manual upload/deployment. Until the website and API replacements are deployed, the older live API may continue using the legacy RPC overload and therefore will not capture the new profile fields. After the new API deployment is confirmed, a separate reviewed migration can revoke the legacy RPC's service-role execute permission.
+Preservation / non-actions
+No existing application data was overwritten, backfilled, or deleted.
+No RLS policy was changed.
+No invitation, Pi authentication, wallet migration review, or onboarding function was changed.
+No Testnet project or Testnet data was used.
+No other ALBUKHR project, Treasury, staking, payout, Core, Internal, or External Project schema was modified.
